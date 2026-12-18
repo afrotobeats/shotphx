@@ -133,9 +133,9 @@
 }
 /* homepage galleries: even rows, three across */
 .category .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start;columns:auto}
-.category .tiles figure{width:auto;margin:0;position:relative;aspect-ratio:3/4;overflow:hidden}
-.category .tiles figure>a,.category .tiles figure>button{display:block;width:100%;height:100%;border:0;padding:0;border-radius:0;background:var(--panel)}
-.category .tiles img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.category .tiles figure{width:100%;margin:0;position:relative;overflow:hidden}
+.category .tiles figure>a,.category .tiles figure>button{display:block;width:100%;height:auto;border:0;padding:0;border-radius:0;background:var(--panel)}
+.category .tiles img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center;display:block}
 .category .tiles figure:hover img{filter:brightness(1.06)}
 .category .tiles figcaption{position:absolute;inset:auto 0 0;z-index:1;padding:20px 10px 8px;font-size:.77rem;line-height:1.35;color:#fff9e8;background:linear-gradient(transparent,#0b0f0ad9);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:800px){
