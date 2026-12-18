@@ -136,6 +136,7 @@
 .category .tiles figure{width:auto;margin:0 0 10px;break-inside:avoid}
 .category .tiles.cover{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start;columns:auto}
 .category .tiles.cover figure{margin:0}
+.more-link{display:inline-flex;margin-top:9px;width:max-content;max-width:100%;font-size:.8rem}
 @media(max-width:800px){
  .category .tiles{columns:2;column-gap:8px}
  .category .tiles figure{margin-bottom:8px}
