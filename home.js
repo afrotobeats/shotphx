@@ -52,7 +52,7 @@ const frames=[
  const holder=document.querySelector('.hero-photo.hero-strip'); if(!holder)return;
  const track=holder.querySelector('.hero-track'),toggle=holder.querySelector('.hero-toggle'),counter=holder.querySelector('.hero-frame');
  if(!track||!toggle||!track.children.length)return;
- const total=frames.length,PERIOD=2400;
+ const total=frames.length,PERIOD=1200;
  let start=0,timer=0,inView=true,paused=false,busy=false;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const canPlay=()=>!paused&&!reduced.matches&&!document.hidden&&inView&&!document.body.classList.contains('photo-viewer-open');
@@ -84,10 +84,10 @@ const frames=[
    setCounter();
    busy=false;plan();
   };
-  track.style.transition='transform 640ms cubic-bezier(.22,.61,.36,1)';
+  track.style.transition='transform 480ms cubic-bezier(.22,.61,.36,1)';
   track.style.transform='translateX('+(-distance).toFixed(2)+'px)';
   track.addEventListener('transitionend',settle,{once:true});
-  setTimeout(()=>{if(busy)settle();},950);
+  setTimeout(()=>{if(busy)settle();},760);
  }
  const sync=()=>{toggle.hidden=reduced.matches;toggle.textContent=paused?'شغّل العرض':'إيقاف العرض';toggle.setAttribute('aria-pressed',String(paused));plan();};
  toggle.addEventListener('click',()=>{paused=!paused;sync();});
