@@ -113,3 +113,29 @@
 .album>summary::after{content:"+";margin-inline-start:8px;color:#b9c9b9;font-weight:400}
 .album[open]>summary::after{content:"−"}
 .album>.tiles{margin-top:8px}
+
+/* homepage hero: three photos across, one third per step */
+.hero-photo.hero-strip{position:relative;display:block;height:auto;align-self:center;min-height:0;overflow:hidden;border-radius:var(--r);background:#0e120e;padding:0}
+.hero-photo.hero-strip::after{display:none}
+.hero-track{display:flex;direction:ltr;gap:10px;height:auto;will-change:transform}
+.hero-cell{position:relative;flex:0 0 calc((100% - 20px)/3);aspect-ratio:2/3;height:auto;overflow:hidden;border-radius:12px;background:#161a15}
+.hero-cell img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block;filter:saturate(.96)}
+.hero-cell span{position:absolute;bottom:9px;right:9px;font-size:.64rem;color:#fff9e8;background:#0c100ac9;border-radius:999px;padding:3px 9px;pointer-events:none}
+.hero-photo.hero-strip figcaption{position:absolute;inset:12px auto auto 12px;z-index:3;display:block;padding:4px 10px;border-radius:999px;background:#0c100ac9;font-size:.7rem;color:#fff9e8}
+.hero-photo.hero-strip figcaption span{font-size:.66rem;letter-spacing:.12em}
+.hero-photo.hero-strip .hero-toggle{inset:12px 12px auto auto}
+@media(max-width:580px){
+ .hero-track{gap:7px}
+ .hero-cell{flex:0 0 calc((100% - 14px)/3);border-radius:9px}
+ .hero-cell span{font-size:.57rem;padding:2px 7px;bottom:7px;right:7px}
+ .hero-photo.hero-strip figcaption{font-size:.62rem;top:8px;left:8px}
+ .hero-photo.hero-strip .hero-toggle{top:8px;right:8px;font-size:.58rem;padding:3px 9px;min-height:0}
+}
+/* homepage galleries: three across */
+.category .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}
+.category .tiles.cover{grid-template-columns:repeat(3,1fr)}
+.category .tiles.cover figure{height:auto}
+.category .tiles.cover img{aspect-ratio:3/4;object-fit:cover;height:auto}
+.category .tiles figure{width:auto;flex:none}
+.category .tiles img{width:100%;height:auto}
+@media(min-width:801px){.hero{grid-template-columns:1fr 1.42fr}}
